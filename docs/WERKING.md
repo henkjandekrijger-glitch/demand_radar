@@ -1,5 +1,11 @@
 # Demand Radar — complete werking
 
+### todayin
+
+De bestaande uurronde `/api/loop` leest `https://curacao.day/api/todayin?op=aggregates` maximaal eens per uur met `lib/todayin.js` en bewaart de veilige projectie in `signals/todayin.json`. Controle/read-route: `/api/feedback?todayin=1` (dezelfde uurcache, geen onderzoek of betaalde bronaanroep). De overdracht toont het onderdeel `todayin` en de laatste ontvangst. Geen nieuwe cron, dienst of sleutel.
+
+De bron levert uitsluitend vooraf toegestane niet-persoonlijke plaats-/onderwerptermen met minstens drie signalen in dertig dagen. Zoekopdrachten zonder resultaat en expliciete aanvragen blijven aparte tellers. Willekeurige vrije tekst, e-mail, IP, identifiers, toestemming en testverkeer worden niet gedeeld; de ontvanger valideert de termen opnieuw en projecteert alleen soort/term/tellers. Ontbrekende of kleine groepen blijven verborgen. Het betreft first-party vraagsignalen, geen unieke mensen, abonnementen, Google-zoekvolume of bewezen omzet. Surgery/chirurgie is geen Todayin-redactie of vraagterm in deze koppeling.
+
 Dit document beschrijft hoe alles werkt. De live overdracht (https://demandradar-ivory.vercel.app/overdracht) zet de actuele
 status van elk onderdeel erboven. **Bijwerken bij elke wijziging in de werking** (nieuw onderdeel, nieuwe bron, ander schema,
 andere regel). De test `test/core.test.js` controleert dat elk eindpunt in `api/` en elk onderdeel van de statuslijst
@@ -571,3 +577,4 @@ Sinds 24 nov 2026 ook **muziek-medicijn** (NL, BE, US, GB; plafond $0,45; via gr
 Sinds 21 nov 2026 ook meubels (NL, BE; plafond $0,50): eettafel, dressoir en ladekast, tv-meubel, console- en salontafel, bed, kamado, met groepen materiaal, vorm en maat, stijl. Voor de keuring van Droppery-producten (hjdk-api lib/dpkeur.js: vraag is een van de vier punten) en de meubelgidsen op gids.kadoly.com (Henkjan: "Zet alles van droppery in de winkel. En maak er de juiste content bij ... doe alles met demandradar").
 
 Sinds 21 nov 2026 ook sieraden (NL, BE; plafond $0,50): ketting, armband, oorbellen, ring, horloge, naam en gepersonaliseerd, materiaal, voor wie, cadeaumoment. Voor de sieradenmerken van Orderchamp in Kadoly en een sieradengids op gids.kadoly.com (Henkjan: "ik wil daarvoor gaan met de kerst").
+

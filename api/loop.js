@@ -12,7 +12,8 @@ import { gatewayToken } from '../lib/ai.js';
 export default async function handler(req, res) {
   const store = getStore();
   if (!store) return res.status(200).json({ ok: false, reason: 'no storage yet (connect a Blob store in Vercel)' });
-  try { const sig = await aggregate(store).catch(e => ({ error: String(e.message || e) })); const bol = await bolSnapshot(store).catch(e => ({ error: String(e.message || e).slice(0, 120) })); // gratis, één keer per dag
+  try { const todayin = await (await import('../lib/todayin.js')).todayinSignals(store).then(x => ({ rows: x.rows.length, updated: x.updated })).catch(e => ({ error: String(e.message || e).slice(0, 120) }));
+    const sig = await aggregate(store).catch(e => ({ error: String(e.message || e) })); const bol = await bolSnapshot(store).catch(e => ({ error: String(e.message || e).slice(0, 120) })); // gratis, één keer per dag
     const early = await autoEarly(store).catch(e => ({ error: String(e.message || e).slice(0, 120) })); // vroege signalen: dagelijks doorrekenen, nieuwe termen ophalen, maandelijks vers
     const wild = await dailyWild(store).catch(e => ({ error: String(e.message || e).slice(0, 120) })); // wildcards nakijken (gratis)
     const amzSales = await amazonSales(store).catch(e => ({ error: String(e.message || e).slice(0, 120) })); // Amazon gekocht vorige maand (maandelijks)
@@ -36,8 +37,9 @@ export default async function handler(req, res) {
     const { keepaCollect } = await import('../lib/keepa.js'); // Keepa: Amazon-historie per zoekterm, binnen de tokens van het uur
     const keepa = heavy ? { wait: 'busy hour' } : await keepaCollect(store, { max: 110 }).catch(e => ({ error: String(e.message || e).slice(0, 120) }));
     const bing = await (await import('../lib/bingsubmit.js')).bingIndienen(store, 'yoors', { max: 2000 }).catch(e => ({ error: String(e.message || e).slice(0, 120) })); // Yoors-productpagina's bij Bing (dagquotum, elke URL één keer)
-    const out = { ok: true, signals: sig, bol, early, wild, ledger, adapt, fabriek, behoefte, overslag, aanbod, gsc, amzSales, feedOpt, prices, keepa, bing, ...(await runLoop(store)) };
+    const out = { ok: true, signals: sig, todayin, bol, early, wild, ledger, adapt, fabriek, behoefte, overslag, aanbod, gsc, amzSales, feedOpt, prices, keepa, bing, ...(await runLoop(store)) };
     const { heartbeat } = await import('../lib/components.js'); await heartbeat(store, 'loop', out); // hartslag voor de overdracht
     res.status(200).json(out); }
   catch (e) { res.status(500).json({ ok: false, error: String(e.message || e) }); }
 }
+
