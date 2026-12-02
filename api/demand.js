@@ -58,6 +58,17 @@ async function withGaps(d, req) {
 export default async function handler(req, res) {
   try {
     if (req.query.raw) return res.status(410).json({ error: 'gone' });
+    // Alleen de bestaande meting lezen; geen radaropbouw, AI-aanroep of sleutel doorgeven.
+    if (req.query.view === 'localgaps') {
+      const target = new URL('https://hjdk-api-henq.vercel.app/api/zicht');
+      target.searchParams.set('op', 'localgaps');
+      for (const name of ['niveau', 'stad']) {
+        if (typeof req.query[name] === 'string') target.searchParams.set(name, req.query[name]);
+      }
+      res.setHeader('Cache-Control', 'private, no-store');
+      res.setHeader('Location', target.href);
+      return res.status(307).end();
+    }
     // Eigenaar: ?rebuild=1&key=… bouwt vandaag opnieuw (na een update), anders één opbouw per dag.
     if (req.query.rebuild && isPro(req)) { const nd = await getDemand(req, { build: true }); return res.status(200).json({ rebuilt: !nd.stale, day: nd.day, spent: nd.spent, items: (nd.items || []).length, rise: (nd.rise || []).length, note: nd.buildNote || null }); }
     const d = presentDemand(await getDemand(req));

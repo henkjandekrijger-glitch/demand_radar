@@ -1,5 +1,16 @@
 # Demand Radar — complete werking
 
+### localgaps
+
+`GET /api/demand?view=localgaps` verwijst met HTTP 307 naar de bestaande JSON-leesroute
+`https://hjdk-api-henq.vercel.app/api/zicht?op=localgaps`. Alleen de optionele tekstfilters
+`niveau` (bijvoorbeeld `open,generic`) en `stad` (bron-ID, bijvoorbeeld `rotterdam`) gaan mee.
+Andere queryparameters, waaronder sleutels, `run` en `rebuild`, worden niet doorgestuurd.
+De doorgang staat vóór de radaropbouw; lezen start geen modelmeting, broninkoop of nieuwe cron.
+De bron blijft eigenaar van filters, meetmoment, foutmeldingen en toegangscontrole. Een eventuele
+aanmeld- of beschermingsfout bij de bron wordt niet omzeild. `raw` blijft HTTP 410 geven.
+De componentstatus beschrijft alleen deze koppeling, geen bewezen actualiteit of volledigheid van de bron.
+
 ### todayin
 
 De bestaande uurronde `/api/loop` leest `https://curacao.day/api/todayin?op=aggregates` maximaal eens per uur met `lib/todayin.js` en bewaart de veilige projectie in `signals/todayin.json`. Controle/read-route: `/api/feedback?todayin=1` (dezelfde uurcache, geen onderzoek of betaalde bronaanroep). De overdracht toont het onderdeel `todayin` en de laatste ontvangst. Geen nieuwe cron, dienst of sleutel.
