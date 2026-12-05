@@ -1,0 +1,555 @@
+{
+  "day": "2026-12-05",
+  "eventsDay": "2026-12-05",
+  "items": {
+    "US:hotel near me": {
+      "keep": true,
+      "title": "Local hotel stays",
+      "cat": "trips",
+      "topic": "local hotel stays",
+      "what": "Nearby accommodation for a short stay",
+      "idea": "Build location pages with real room availability and cancellation terms",
+      "unexpected": false
+    },
+    "US:iphone": {
+      "keep": true,
+      "title": "Apple iPhones",
+      "cat": "products",
+      "topic": "apple iphones",
+      "what": "Apple smartphones at suitable prices",
+      "idea": "Compare models, refurbished options and carrier offers",
+      "unexpected": false
+    },
+    "DE:iphone 18": {
+      "keep": true,
+      "title": "iPhone 18 models",
+      "cat": "products",
+      "topic": "iphone 18",
+      "what": "Information and offers for iPhone 18 models",
+      "idea": "Compare verified models and availability without promising unconfirmed specifications",
+      "unexpected": false
+    },
+    "US:coffee shop near me": {
+      "keep": true,
+      "title": "Local coffee shops",
+      "cat": "services",
+      "topic": "local coffee shops",
+      "what": "Nearby places to buy coffee",
+      "idea": "Publish neighbourhood coffee guides with opening hours",
+      "unexpected": false
+    },
+    "US:deals": {
+      "keep": false
+    },
+    "US:massage near me": {
+      "keep": true,
+      "title": "Local massage services",
+      "cat": "services",
+      "topic": "local massage services",
+      "what": "Nearby massage appointments",
+      "idea": "Create local booking guides with prices and practitioner credentials",
+      "unexpected": false
+    },
+    "US:meta glasses": {
+      "keep": true,
+      "title": "Meta smart glasses",
+      "cat": "products",
+      "topic": "meta smart glasses",
+      "what": "Smart glasses with camera and audio features",
+      "idea": "Compare models and practical use cases",
+      "unexpected": false
+    },
+    "DE:ps5": {
+      "keep": true,
+      "title": "PlayStation 5 consoles",
+      "cat": "products",
+      "topic": "playstation 5",
+      "what": "PlayStation consoles and bundles",
+      "idea": "Compare console bundles and retailer stock",
+      "unexpected": false
+    },
+    "US:cheapest gas near me": {
+      "keep": true,
+      "title": "Fuel price comparison",
+      "cat": "money",
+      "topic": "petrol prices",
+      "what": "Lower fuel prices nearby",
+      "idea": "Build local fuel price comparison pages",
+      "unexpected": false
+    },
+    "DE:heizöl 24": {
+      "keep": true,
+      "title": "Heating oil prices",
+      "cat": "money",
+      "topic": "heating oil prices",
+      "what": "Heating oil quotes and delivery",
+      "idea": "Compare heating oil suppliers by postcode and delivery date",
+      "unexpected": false
+    },
+    "US:homes near me": {
+      "keep": true,
+      "title": "Local homes for sale",
+      "cat": "services",
+      "topic": "local homes for sale",
+      "what": "Nearby homes and property listings",
+      "idea": "Build local home search and viewing guides",
+      "unexpected": false
+    },
+    "US:three d printers": {
+      "keep": true,
+      "title": "3D printers",
+      "cat": "products",
+      "topic": "3d printers",
+      "what": "Printers for making physical objects",
+      "idea": "Compare beginner printers and material costs",
+      "unexpected": false
+    },
+    "DE:winterjacke damen": {
+      "keep": true,
+      "title": "Women's winter coats",
+      "cat": "products",
+      "topic": "womens winter coats",
+      "what": "Warm winter coats for women",
+      "idea": "Compare insulated coats by warmth and budget",
+      "unexpected": false
+    },
+    "NL:iphone 18": {
+      "keep": true,
+      "title": "iPhone 18 models",
+      "cat": "products",
+      "topic": "iphone 18",
+      "what": "Information and offers for iPhone 18 models",
+      "idea": "Compare verified models and availability",
+      "unexpected": false
+    },
+    "US:coach pocketbooks": {
+      "keep": true,
+      "title": "Coach handbags",
+      "cat": "products",
+      "topic": "coach handbags",
+      "what": "Coach purses and handbags",
+      "idea": "Compare genuine bags by size and price",
+      "unexpected": false
+    },
+    "US:dentists": {
+      "keep": true,
+      "title": "Local dental care",
+      "cat": "services",
+      "topic": "local dental care",
+      "what": "Nearby dentists and appointments",
+      "idea": "Create dental provider guides with verified services and insurance information",
+      "unexpected": false
+    },
+    "US:whole food market near me": {
+      "keep": false
+    },
+    "US:gaming notebooks": {
+      "keep": true,
+      "title": "Gaming laptops",
+      "cat": "products",
+      "topic": "gaming laptops",
+      "what": "Portable computers for playing games",
+      "idea": "Compare graphics performance and cooling by budget",
+      "unexpected": false
+    },
+    "US:auto insurance vehicle": {
+      "keep": true,
+      "title": "Car insurance",
+      "cat": "money",
+      "topic": "car insurance",
+      "what": "Vehicle insurance quotes",
+      "idea": "Compare coverage levels and deductibles",
+      "unexpected": false
+    },
+    "US:chromebook": {
+      "keep": true,
+      "title": "Chromebook laptops",
+      "cat": "products",
+      "topic": "chromebook laptops",
+      "what": "Chromebook laptops and support",
+      "idea": "Compare devices and publish troubleshooting guides separately",
+      "unexpected": false
+    },
+    "US:car insurance affordable": {
+      "keep": true,
+      "title": "Car insurance",
+      "cat": "money",
+      "topic": "car insurance",
+      "what": "Affordable car insurance quotes",
+      "idea": "Compare quotes for common driver profiles",
+      "unexpected": false
+    },
+    "DE:tagesgeld konto": {
+      "keep": true,
+      "title": "Savings account comparison",
+      "cat": "money",
+      "topic": "savings accounts",
+      "what": "Flexible interest bearing savings accounts",
+      "idea": "Compare verified rates and deposit protection",
+      "unexpected": false
+    },
+    "DE:wellness im hotel": {
+      "keep": true,
+      "title": "Spa hotel stays",
+      "cat": "trips",
+      "topic": "spa hotel stays",
+      "what": "Hotels with wellness and spa facilities",
+      "idea": "Compare weekend packages by region and included treatments",
+      "unexpected": false
+    },
+    "DE:günstiger tanken": {
+      "keep": true,
+      "title": "Fuel price comparison",
+      "cat": "money",
+      "topic": "petrol prices",
+      "what": "Lower petrol and diesel prices",
+      "idea": "Compare nearby filling station prices",
+      "unexpected": false
+    },
+    "DE:heide park freizeitpark": {
+      "keep": true,
+      "title": "Heide Park tickets",
+      "cat": "trips",
+      "topic": "heide park tickets",
+      "what": "Theme park admission and visits",
+      "idea": "Compare verified opening dates and ticket packages",
+      "unexpected": false
+    },
+    "US:bootcamp coding": {
+      "keep": true,
+      "title": "Coding bootcamps",
+      "cat": "courses",
+      "topic": "coding bootcamps",
+      "what": "Intensive coding training programs",
+      "idea": "Compare curriculum, tuition and independently verified outcomes",
+      "unexpected": false
+    },
+    "DE:autoversicherung": {
+      "keep": true,
+      "title": "Car insurance",
+      "cat": "money",
+      "topic": "car insurance",
+      "what": "Car insurance quotes and policies",
+      "idea": "Compare coverage and renewal options",
+      "unexpected": false
+    },
+    "NL:energiecontract": {
+      "keep": true,
+      "title": "Energy contract comparison",
+      "cat": "money",
+      "topic": "energy contract comparison",
+      "what": "Fixed and dynamic energy contracts",
+      "idea": "Compare total annual costs under different usage profiles",
+      "unexpected": false
+    },
+    "NL:berekenen hypotheek": {
+      "keep": true,
+      "title": "Mortgage calculators",
+      "cat": "money",
+      "topic": "mortgage calculators",
+      "what": "Mortgage affordability and monthly payment estimates",
+      "idea": "Build transparent calculators with current assumptions",
+      "unexpected": false
+    },
+    "DE:kfz-versicherungsvergleich": {
+      "keep": true,
+      "title": "Car insurance",
+      "cat": "money",
+      "topic": "car insurance",
+      "what": "Compare motor insurance policies",
+      "idea": "Compare coverage and renewal options",
+      "unexpected": false
+    },
+    "NL:notebook lm": {
+      "keep": true,
+      "title": "NotebookLM research tools",
+      "cat": "apps",
+      "topic": "notebooklm",
+      "what": "AI assisted document research",
+      "idea": "Publish practical comparisons with other document research tools",
+      "unexpected": false
+    },
+    "DE:versicherung": {
+      "keep": true,
+      "title": "Insurance comparison",
+      "cat": "money",
+      "topic": "insurance comparison",
+      "what": "Insurance options for different needs",
+      "idea": "Create coverage guides by insurance type",
+      "unexpected": false
+    },
+    "DE:wellnesshotel": {
+      "keep": true,
+      "title": "Spa hotel stays",
+      "cat": "trips",
+      "topic": "spa hotel stays",
+      "what": "Hotels with wellness and spa facilities",
+      "idea": "Compare regional spa packages and cancellation terms",
+      "unexpected": false
+    },
+    "NL:pullman hotel eindhoven": {
+      "keep": true,
+      "title": "Pullman Eindhoven stays",
+      "cat": "trips",
+      "topic": "pullman eindhoven",
+      "what": "Accommodation at Pullman Eindhoven",
+      "idea": "Compare room packages and booking conditions",
+      "unexpected": false
+    },
+    "NL:bezorg bloemen": {
+      "keep": true,
+      "title": "Flower delivery",
+      "cat": "services",
+      "topic": "flower delivery",
+      "what": "Flowers delivered to a recipient",
+      "idea": "Compare bouquet delivery prices and order cutoffs",
+      "unexpected": false
+    },
+    "DE:health app huawei": {
+      "keep": true,
+      "title": "Huawei Health app",
+      "cat": "apps",
+      "topic": "huawei health",
+      "what": "Health tracking with Huawei devices",
+      "idea": "Explain supported devices and app setup",
+      "unexpected": false
+    },
+    "NL:van der valk hotel almere": {
+      "keep": true,
+      "title": "Van der Valk Almere",
+      "cat": "trips",
+      "topic": "van der valk almere",
+      "what": "Hotel accommodation in Almere",
+      "idea": "Compare room packages and booking terms",
+      "unexpected": false
+    },
+    "NL:nederland weekendje weg": {
+      "keep": true,
+      "title": "Dutch weekend getaways",
+      "cat": "trips",
+      "topic": "dutch weekend getaways",
+      "what": "Short breaks within the Netherlands",
+      "idea": "Curate weekend stays by region and budget",
+      "unexpected": false
+    },
+    "NL:chromebook": {
+      "keep": true,
+      "title": "Chromebook laptops",
+      "cat": "products",
+      "topic": "chromebook laptops",
+      "what": "Affordable Chromebook computers",
+      "idea": "Compare models by software compatibility and battery life",
+      "unexpected": false
+    },
+    "DE:freida mcfadden bücher": {
+      "keep": true,
+      "title": "Freida McFadden books",
+      "cat": "books",
+      "topic": "freida mcfadden books",
+      "what": "Thriller novels by Freida McFadden",
+      "idea": "Publish reading order and compare editions",
+      "unexpected": false
+    },
+    "DE:dark romance bücher": {
+      "keep": true,
+      "title": "Dark romance books",
+      "cat": "books",
+      "topic": "dark romance books",
+      "what": "Dark romance novels",
+      "idea": "Curate books with accurate content descriptions",
+      "unexpected": false
+    },
+    "DE:tiptoi bücher": {
+      "keep": true,
+      "title": "Tiptoi interactive books",
+      "cat": "books",
+      "topic": "tiptoi books",
+      "what": "Interactive children's learning books",
+      "idea": "Compare age appropriate books and compatible pens",
+      "unexpected": false
+    },
+    "NL:pretpark europapark": {
+      "keep": true,
+      "title": "Europa-Park tickets",
+      "cat": "trips",
+      "topic": "europa park tickets",
+      "what": "Theme park admission and trips",
+      "idea": "Compare travel packages and verified opening dates",
+      "unexpected": false
+    },
+    "NL:abonnement videoland": {
+      "keep": true,
+      "title": "Videoland subscriptions",
+      "cat": "apps",
+      "topic": "videoland subscription",
+      "what": "Streaming subscription options",
+      "idea": "Compare current subscription features and cancellation terms",
+      "unexpected": false
+    },
+    "NL:makelaars": {
+      "keep": true,
+      "title": "Real estate agents",
+      "cat": "services",
+      "topic": "real estate agents",
+      "what": "Agents to help buy or sell homes",
+      "idea": "Compare local agents by fees and verified services",
+      "unexpected": false
+    },
+    "NL:energieleveranciers": {
+      "keep": true,
+      "title": "Energy contract comparison",
+      "cat": "money",
+      "topic": "energy contract comparison",
+      "what": "Energy providers and lower tariffs",
+      "idea": "Compare total annual costs and contract conditions",
+      "unexpected": false
+    },
+    "DE:pixi bücher": {
+      "keep": true,
+      "title": "Pixi children's books",
+      "cat": "books",
+      "topic": "pixi books",
+      "what": "Small illustrated children's books",
+      "idea": "Curate gift bundles by age and theme",
+      "unexpected": false
+    },
+    "DE:musicalausbildung stuttgart": {
+      "keep": true,
+      "title": "Musical theatre training",
+      "cat": "courses",
+      "topic": "musical theatre training stuttgart",
+      "what": "Musical theatre education in Stuttgart",
+      "idea": "Compare training programs and audition requirements",
+      "unexpected": false
+    },
+    "NL:spotify abonnement": {
+      "keep": true,
+      "title": "Spotify subscriptions",
+      "cat": "apps",
+      "topic": "spotify subscription",
+      "what": "Music streaming subscription options",
+      "idea": "Compare current plans and eligibility",
+      "unexpected": false
+    },
+    "NL:examen 2026": {
+      "keep": false
+    },
+    "DE:hörbuch kosten": {
+      "keep": true,
+      "title": "Audiobook subscriptions",
+      "cat": "books",
+      "topic": "audiobook subscriptions",
+      "what": "Audiobooks and listening subscription costs",
+      "idea": "Compare subscription limits and individual audiobook prices",
+      "unexpected": false
+    },
+    "NL:abonnement pathe": {
+      "keep": true,
+      "title": "Pathé cinema subscriptions",
+      "cat": "trips",
+      "topic": "pathe subscription",
+      "what": "Cinema membership plans",
+      "idea": "Compare subscription costs against typical cinema visits",
+      "unexpected": false
+    },
+    "NL:spaarrekening": {
+      "keep": true,
+      "title": "Savings account comparison",
+      "cat": "money",
+      "topic": "savings accounts",
+      "what": "Savings accounts and interest rates",
+      "idea": "Compare verified interest rates and deposit protection",
+      "unexpected": false
+    },
+    "NL:tandarts narcose kosten": {
+      "keep": true,
+      "title": "Sedation dentistry costs",
+      "cat": "services",
+      "topic": "sedation dentistry",
+      "what": "Dental treatment with sedation and cost information",
+      "idea": "Publish verified provider cost ranges and referral requirements",
+      "unexpected": false
+    },
+    "NL:bezorgdienst picnic": {
+      "keep": false
+    },
+    "NL:kookboekrek": {
+      "keep": true,
+      "title": "Cookbook stands",
+      "cat": "products",
+      "topic": "cookbook stands",
+      "what": "Kitchen stands that hold recipe books",
+      "idea": "Compare adjustable and easy clean cookbook stands",
+      "unexpected": false
+    },
+    "DE:hundeführerschein": {
+      "keep": true,
+      "title": "Dog owner training",
+      "cat": "courses",
+      "topic": "dog owner training",
+      "what": "Dog ownership competency courses and exams",
+      "idea": "Compare local training options and verified regional rules",
+      "unexpected": false
+    },
+    "NL:theatercursus utrecht": {
+      "keep": true,
+      "title": "Utrecht acting courses",
+      "cat": "courses",
+      "topic": "acting courses utrecht",
+      "what": "Theatre and acting classes in Utrecht",
+      "idea": "Compare course schedules and beginner options",
+      "unexpected": false
+    },
+    "DE:app für spritpreise": {
+      "keep": true,
+      "title": "Fuel price apps",
+      "cat": "apps",
+      "topic": "fuel price app",
+      "what": "Apps comparing fuel prices",
+      "idea": "Compare coverage and update frequency of fuel apps",
+      "unexpected": false
+    },
+    "DE:schriftartengenerator": {
+      "keep": true,
+      "title": "Font generator tools",
+      "cat": "apps",
+      "topic": "font generator",
+      "what": "Tools for generating stylized text",
+      "idea": "Compare free tools and character compatibility",
+      "unexpected": false
+    },
+    "NL:movie training day": {
+      "keep": false
+    },
+    "DE:autoführerschein theorieprüfung": {
+      "keep": true,
+      "title": "Driving theory courses",
+      "cat": "courses",
+      "topic": "driving licence courses",
+      "what": "Preparation for driving theory exams",
+      "idea": "Compare practice materials and training options",
+      "unexpected": false
+    },
+    "NL:kentekenplaat laten maken": {
+      "keep": true,
+      "title": "Replacement number plates",
+      "cat": "services",
+      "topic": "replacement number plates",
+      "what": "Vehicle number plates made to order",
+      "idea": "Explain verified documentation and authorized providers",
+      "unexpected": false
+    },
+    "NL:dagcursus theorie auto": {
+      "keep": true,
+      "title": "Driving theory courses",
+      "cat": "courses",
+      "topic": "driving theory exam prep",
+      "what": "Intensive one day driving theory training",
+      "idea": "Compare course prices and independently verified outcomes",
+      "unexpected": false
+    }
+  },
+  "rise": {},
+  "today": [],
+  "events": []
+}
