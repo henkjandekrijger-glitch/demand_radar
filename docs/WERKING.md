@@ -268,10 +268,14 @@ het seizoen er bewust uit (alleen verrassingen tellen); een venster van 2,5 week
 - **Moment** (`MOMENTEN`): anker (nieuwjaar: 25 dec), venster (dag -24 t/m +40), gewone stand (dag -24 t/m -10 = 1-15 dec), drempel
   (1,5× de gewone stand, 3 dagen gemiddeld, 2 dagen op rij), en per bron wat gemeten wordt. Actief van 45 dagen vóór tot 50 dagen na het anker.
 - **Bronnen, per dag**: `kopen` = Amazon-verkooprang van een mand van 13 boeken, workbooks, journals en planners die al drie jaarwisselingen
-  verkopen (Keepa product-API, `KEEPA_KEY`, 1 token per product per dag; lager = beter); `zoeken` = Google Trends dagcijfers per land
+  verkopen (Keepa product-API, `KEEPA_KEY`, 1 token per product per dag; lager = beter), **gecorrigeerd met een controle** van 7 romans en
+  memoires zonder nieuwjaarseffect (`controle`, `controleStijging`, `gecorrigeerd`): na de kerst verschuift de rang van álle boeken
+  (cadeaus weg, minder boeken verkocht, dezelfde verkoop geeft een betere rang); zonder controle bleef de mand tot in februari 2× hoger
+  (eerste doorrekening 6 dec); met controle blijft alleen de stemming over; `zoeken` = Google Trends dagcijfers per land
   (DataForSEO `googleTrends`, vorige jaren één keer, dit jaar één keer per dag per land, ± $0,01 per vraag, binnen `underCap`);
   `aandacht` = Wikipedia-weergaven per dag (gratis; titel direct, anders de zoek-API met `wikiMatch`); `woorden` = Google-suggesties
-  voor zaadzinnen (gratis; nieuw verschenen suggesties apart, voor ads en pagina's). De eigen producten (Lasting Change, B0F1SM1L5J)
+  voor zaadzinnen met het nieuwe jaartal (gratis; ruis als meme, gif, songtekst en Life360 eruit via `ruis`; nieuw verschenen
+  suggesties apart, voor ads en pagina's). De eigen producten (Lasting Change, B0F1SM1L5J)
   tellen niet mee in de mand, maar krijgen hun eigen stand (rang nu, piek vorig jaar).
 - **Curve** (`curve`): per reeks per jaar de stijging t.o.v. de gewone stand van dat jaar; per dag de mediaan en het 25-75%-vak over
   alle reeksen en de drie vorige jaren; per jaar de timing (open, piek, voorbij; `timing`), samen als mediaan met de spreiding.
@@ -284,7 +288,8 @@ het seizoen er bewust uit (alleen verrassingen tellen); een venster van 2,5 week
   het advies. Het maximumbudget is dat van de campagneregels (KDP: alle ads samen hooguit 40% van de royalty); de radar zet zelf geen
   campagnes aan, de KDP-chat leest `/api/moment?format=text`.
 - **Voorspelling**: vóór het venster (uiterlijk dag -5, op kopen of anders vanaf dag -7) één keer vastgelegd in
-  `moment/<id>/voorspelling-<jaar>.json` en nooit overschreven: open, piek en voorbij binnen de spreiding van de vorige jaren (± 1 dag)
+  `moment/<id>/voorspelling-<jaar>-v<PV>.json` en nooit overschreven (v1 van 6 dec 20:39 UTC is dezelfde avond ingetrokken, vóór
+  er iets was nagekeken: de mand was nog niet gecorrigeerd met de controle; geldig is v2): open, piek en voorbij binnen de spreiding van de vorige jaren (± 1 dag)
   en een piek van minstens 0,7× de mediaan. Nagekeken 3 dagen na het gemeten einde (of op dag +40): `score` x/4.
 - **Opslag**: `moment/<id>/data.json` (ruwe dagwaarden binnen de vensters), `moment/<id>/stand.json` (uitkomst), hartslag
   `status/moment-<id>.json`.

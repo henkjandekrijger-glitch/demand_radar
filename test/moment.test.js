@@ -64,3 +64,15 @@ test('Keepa-trap naar rang per dag', () => {
   const r = rangPerDag([kt('2025-12-26T19:28:00Z'), 50815, kt('2025-12-27T19:32:00Z'), 16333, kt('2025-12-28T23:52:00Z'), 11914], ['2025-12-26', '2025-12-27', '2025-12-28', '2025-12-29']);
   assert.deepEqual(r, { '2025-12-27': 50815, '2025-12-28': 16333, '2025-12-29': 11914 });
 });
+
+test('controle: de rangverschuiving van alle boeken gaat eraf', async () => {
+  const { controleStijging, gecorrigeerd } = await import('../lib/moment.js');
+  const jaren = [2025], pj = p => ({ 2025: p });
+  const ctrl = [1, 2, 3].map(i => pj(golf(2025, 1000 * i, 500 * i))); // alle boeken 2× betere rang na de kerst
+  const cs = controleStijging(m, jaren, ctrl);
+  assert.equal(cs[2025][5], 2); assert.equal(cs[2025][-20], 1);
+  const gelijk = gecorrigeerd(m, pj(golf(2025, 90000, 45000)), cs), sterker = gecorrigeerd(m, pj(golf(2025, 90000, 15000)), cs);
+  assert.equal(stijging(m, 2025, gelijk[2025], true)[5], 1); // net zo veel als alle boeken: geen eigen golf
+  assert.equal(stijging(m, 2025, sterker[2025], true)[5], 3); // 6× tegen 2× = 3× eigen golf
+  assert.deepEqual(gecorrigeerd(m, pj({ a: 1 }), {}), pj({ a: 1 }));
+});
