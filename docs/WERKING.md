@@ -56,6 +56,7 @@ andere regel). De test `test/core.test.js` controleert dat elk eindpunt in `api/
 | `/api/loop` | elk uur :23 | signalen en kliks optellen, bol-momentopname, vroege signalen (één zware stap per uur), wildcards nakijken, **voorspellingsboek nakijken** (dagelijks) en **kansen bijstellen** (bij een nieuwe datamaand), **overslag VS/DE → NL** (dagelijks), Amazon-verkoop (maandelijks), Shopping-titels, marktprijzen Yoors, Keepa, leerlus pagina/mail |
 | `/api/warmmap` | 04:15 | kansenkaart (alleen met `AUTO_BUILD=on`) |
 | `/api/daily` | 05:40 | dagmail "Demand of the day" (Resend), alleen als mail is ingesteld |
+| `/api/moment` | elk uur :35 van 06:35 t/m 12:35 | momenten (`### moment`): één keer per dag ophalen en doorrekenen, de uren erna alleen bij fouten opnieuw |
 
 Elke taak schrijft na afloop een hartslag (`status/<taak>.json`); de overdracht toont hoe lang geleden.
 
@@ -67,6 +68,7 @@ Elke taak schrijft na afloop een hartslag (`status/<taak>.json`); de overdracht 
 - `/check` — idee-check voor elk product, idee of dienst, optioneel per stad (`public/check.js`, `/api/check`).
 - `/mine` en `/mine/<id>` — "Mijn bedrijf": bedrijf volgen, als advies opgemaakt (oordeel, genummerde punten, concurrenten,
   prioriteit deze week).
+- `/moment` — momenten (`public/moment.html`, `public/moment.js`): fase en advies per product, de golf per bron (vorige jaren en dit jaar), timing, woorden en de vastgelegde voorspelling; `?id=nieuwjaar`.
 - `/map` — kansenkaart; `/rising` (What came up); `/team` (uitleg voor collega's); `/pricing`, `/terms`, `/privacy`, `/refund`,
   `/login`.
 - `/overdracht` — deze overdracht (live).
@@ -256,6 +258,43 @@ Uitkomst `early/latest.json`.
 (`wild/state.json`, `wild/verdicts.json`). Handmatige uitkomst: `/api/early?op=wild&id=…&status=hit|partly|miss&key=…`.
 Sinds 13 nov 2026 ook **dagtests** (`daily: true`, p3 en p4): Google Trends-dagdata via DataForSEO, één vraag per wildcard en
 land (± $0,01, binnen het plafond), automatisch zodra de laatste dag + 2 dagen voorbij is (`judgeDaily`).
+
+### moment — momenten: vraag = behoefte × moment × omstandigheid (6 dec 2026)
+`lib/moment.js`, `/api/moment`, pagina `/moment`. Henkjan 6 dec: "Na de kerst had ik vorig jaar heel veel einde jaars verkoop lasting
+change omdat mensen niet nog een jaar willen verpesten", daarna "Maak de radar zo dat ie werkt voor LC maar maak radar ook zo dat je al
+deze momenten kunt gaan voorspellen" en "Ja" op fase 1 van het plan. Waarom apart: de radar meet per maand en de voorspelfabriek haalt
+het seizoen er bewust uit (alleen verrassingen tellen); een venster van 2,5 week (Lasting Change 2025/26: rang ± 90k tot 25 dec,
+± 12k op 29 dec, weer normaal op 15 jan) verdwijnt dan in "januari", terwijl het geld daar juist in zit.
+- **Moment** (`MOMENTEN`): anker (nieuwjaar: 25 dec), venster (dag -24 t/m +40), gewone stand (dag -24 t/m -10 = 1-15 dec), drempel
+  (1,5× de gewone stand, 3 dagen gemiddeld, 2 dagen op rij), en per bron wat gemeten wordt. Actief van 45 dagen vóór tot 50 dagen na het anker.
+- **Bronnen, per dag**: `kopen` = Amazon-verkooprang van een mand van 13 boeken, workbooks, journals en planners die al drie jaarwisselingen
+  verkopen (Keepa product-API, `KEEPA_KEY`, 1 token per product per dag; lager = beter); `zoeken` = Google Trends dagcijfers per land
+  (DataForSEO `googleTrends`, vorige jaren één keer, dit jaar één keer per dag per land, ± $0,01 per vraag, binnen `underCap`);
+  `aandacht` = Wikipedia-weergaven per dag (gratis; titel direct, anders de zoek-API met `wikiMatch`); `woorden` = Google-suggesties
+  voor zaadzinnen (gratis; nieuw verschenen suggesties apart, voor ads en pagina's). De eigen producten (Lasting Change, B0F1SM1L5J)
+  tellen niet mee in de mand, maar krijgen hun eigen stand (rang nu, piek vorig jaar).
+- **Curve** (`curve`): per reeks per jaar de stijging t.o.v. de gewone stand van dat jaar; per dag de mediaan en het 25-75%-vak over
+  alle reeksen en de drie vorige jaren; per jaar de timing (open, piek, voorbij; `timing`), samen als mediaan met de spreiding.
+  Piekband = de dagen waarop de middenlijn ≥ 1 + 0,6 × (piek - 1) is.
+- **Dit jaar** (`live`): dezelfde rekensom op dit jaar (gewone stand = 1-15 dec van dit jaar), laatste 3 dagen tegen de verwachte
+  middenlijn: "sterker" (≥ 1,25×), "zwakker" (≤ 0,8×) of "zoals vorige jaren"; vóór het venster (verwacht < 1,3×) "gewone stand".
+  Ziet het dit jaar al opengaan of uitdoven, dan gaat die dag vóór de verwachting.
+- **Fase per product** (`fase`), op de hoofdbron (kopen, anders zoeken, anders aandacht): voor (tot 5 dagen vóór open) · warm (25% van
+  het maximumbudget) · open (75%) · piek (100%) · uitdoven (50%) · uit (0%), met een advies; zwakker of sterker dan vorige jaren komt in
+  het advies. Het maximumbudget is dat van de campagneregels (KDP: alle ads samen hooguit 40% van de royalty); de radar zet zelf geen
+  campagnes aan, de KDP-chat leest `/api/moment?format=text`.
+- **Voorspelling**: vóór het venster (uiterlijk dag -5, op kopen of anders vanaf dag -7) één keer vastgelegd in
+  `moment/<id>/voorspelling-<jaar>.json` en nooit overschreven: open, piek en voorbij binnen de spreiding van de vorige jaren (± 1 dag)
+  en een piek van minstens 0,7× de mediaan. Nagekeken 3 dagen na het gemeten einde (of op dag +40): `score` x/4.
+- **Opslag**: `moment/<id>/data.json` (ruwe dagwaarden binnen de vensters), `moment/<id>/stand.json` (uitkomst), hartslag
+  `status/moment-<id>.json`.
+- **Eindpunt**: `GET /api/moment[?id=nieuwjaar][&format=text]` (openbaar, alleen lezen); `&run=1` haalt op als de stand niet van vandaag
+  is (betaald deel hooguit één keer per land per dag); eigenaar (teamsleutel) rekent dan altijd opnieuw. Cron 06:35-12:35 UTC elk uur.
+- **Volgende stappen (plan 6 dec)**: fase 2 (januari) momenten automatisch vinden op Wikipedia-dagcijfers (10 jaar, alle talen) rond
+  elke kalenderdatum (feestdagen, schoolvakanties, 1e van de maand, maandag, betaaldag, wisselende feesten), stemmingsgroepen en
+  omstandigheden als versterkers (alleen wat in de terugtoets beter voorspelt); fase 3 (februari) elk product van alle projecten krijgt
+  zijn momenten en Clickmind zet budget en creatives om binnen de grenzen; fase 4 meetlat per soort moment tegen "zelfde dag vorig jaar".
+  Reddit-historie wacht op de nieuwsophaler op Railway (taak 17).
 
 ### coming — komende momenten
 `lib/calendar.js` (vaste momenten, feestdagen via Nager.Date), schoolvakanties (`lib/drivers.js`, OpenHolidays),

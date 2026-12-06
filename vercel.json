@@ -71,6 +71,9 @@
     },
     "api/gaps.js": {
       "maxDuration": 120
+    },
+    "api/moment.js": {
+      "maxDuration": 300
     }
   },
   "crons": [
@@ -89,6 +92,10 @@
     {
       "path": "/api/warmmap",
       "schedule": "15 4 * * *"
+    },
+    {
+      "path": "/api/moment",
+      "schedule": "35 6-12 * * *"
     }
   ],
   "headers": [

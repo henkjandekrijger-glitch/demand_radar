@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Momenten · Demand Radar</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.mo{max-width:880px}
+.mo p,.mo li,.mo td,.mo th{font-size:17px;color:var(--body)}
+.mo h2{font-size:24px;margin:34px 0 10px}
+.fase{border:2px solid var(--accent);border-radius:14px;padding:18px 20px;margin:18px 0}
+.fase .f{font-size:30px;font-weight:700;color:var(--accent);letter-spacing:-.02em;margin:0}
+.fase .f span{color:var(--ink)}
+.fase p{margin:8px 0 0}
+.tabs2{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.tabs2 button{border:1.5px solid var(--accent);background:none;color:var(--accent);border-radius:999px;padding:5px 14px;font-weight:600;font-size:15px}
+.tabs2 button.on{background:var(--accent);color:var(--accent-ink)}
+svg.cv{width:100%;height:auto;display:block}
+.mo table{border-collapse:collapse;width:100%}
+.mo th,.mo td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+.mo th{color:var(--ink);font-weight:600}
+.wd{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px;padding:0;list-style:none}
+.wd li{border:1px solid var(--accent);border-radius:999px;padding:3px 12px;font-size:15px}
+.wd li.n{background:var(--accent);color:var(--accent-ink)}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:var(--ink);margin:4px 0 0}
+.key i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+</style>
+</head>
+<body class="clean">
+<div class="top"><div class="top-in">
+  <a class="brand" href="/">demand<span>radar</span></a>
+  <a class="scan" href="/">Open de radar<span aria-hidden="true">&rarr;</span></a>
+</div></div>
+<main class="doc mo">
+  <h1 id="naam">Momenten</h1>
+  <p class="lead" id="zin">Wanneer de stemming komt, hoe sterk, en wat je dan doet.</p>
+  <div id="producten"><p>Laden…</p></div>
+  <h2>De golf: vorige jaren en dit jaar</h2>
+  <div class="tabs2" id="tabs"></div>
+  <div id="grafiek"></div>
+  <div class="key"><span><i style="background:var(--accent)"></i>vorige jaren (midden)</span><span><i style="background:var(--accent-soft);height:10px"></i>vorige jaren (spreiding)</span><span><i style="background:var(--ink)"></i>dit jaar</span></div>
+  <h2>Wanneer</h2>
+  <div id="wanneer"></div>
+  <h2>Woorden die mensen nu gebruiken</h2>
+  <div id="woorden"></div>
+  <h2>Voorspelling</h2>
+  <div id="voorspelling"></div>
+  <p id="meta"></p>
+</main>
+<script src="/moment.js"></script>
+</body>
+</html>
