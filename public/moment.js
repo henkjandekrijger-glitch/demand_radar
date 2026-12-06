@@ -12,7 +12,7 @@
   // per product: fase, budget, advies
   $('producten').innerHTML = S.producten.map(p => `<div class="fase"><p class="f">${esc(FASE[p.fase] || p.fase)} <span>· ${esc(p.naam)}</span></p>
     <p>Budget: <b>${Math.round(p.budget * 100)}%</b> van het maximum. ${esc(p.advies)}</p>
-    <p>Verwacht: venster open <b>${dm(p.opent)}</b>, piek <b>${dm(p.piekVan)} t/m ${dm(p.piekTot)}</b>, voorbij <b>${dm(p.uit)}</b>.</p>
+    <p>${p.opent && p.opent > S.dag ? `Opent over <b>${Math.round((Date.parse(p.opent) - Date.parse(S.dag)) / 864e5)} dagen</b>. ` : ''}Verwacht: venster open <b>${dm(p.opent)}</b>, piek <b>${dm(p.piekVan)} t/m ${dm(p.piekTot)}</b>, voorbij <b>${dm(p.uit)}</b>.</p>
     ${p.eigen && p.eigen.rangNu ? `<p>Amazon-rang nu ${Number(p.eigen.rangNu).toLocaleString('nl-NL')}${p.eigen.vorigJaarPiek ? ` · vorig jaar ${String(p.eigen.vorigJaarPiek.keer).replace('.', ',')}× zo goed als begin december, op ${dm(p.eigen.vorigJaarPiek.dag)}` : ''}.</p>` : ''}</div>`).join('');
   // grafiek per bron
   const bronnen = Object.keys(S.bronnen);
@@ -24,7 +24,7 @@
     const W = 860, H = 300, L = 40, R = 10, T = 10, B = 30, x = d => L + (d - lo) / (hi - lo) * (W - L - R), y = v => T + (1 - v / max) * (H - T - B);
     const pad = pts => pts.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join('');
     const band = pad(ds.map(d => [d, b.curve[d][2]])) + ds.slice().reverse().map(d => `L${x(d).toFixed(1)},${y(b.curve[d][0]).toFixed(1)}`).join('') + 'Z';
-    const ticks = ds.filter(d => (Date.parse(dag(d)) / 864e5) % 7 === 3 || d === 0);
+    const ticks = ds.filter(d => (Date.parse(dag(d)) / 864e5) % 7 === 3);
     const yt = [1, 2, 4, 6, 8, 12, 16, 24].filter(v => v < max);
     $('grafiek').innerHTML = `<svg class="cv" viewBox="0 0 ${W} ${H}" role="img" aria-label="Golf per dag">
       ${yt.map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 5}" text-anchor="end" font-size="13" fill="var(--ink)">${v}×</text>`).join('')}
@@ -41,7 +41,7 @@
   teken();
   // wanneer: per bron en per jaar
   const rij = (n, o, p, u, k) => `<tr><td>${n}</td><td>${o}</td><td>${p}</td><td>${u}</td><td>${k}</td></tr>`;
-  $('wanneer').innerHTML = `<table><tr><th>Bron</th><th>Open</th><th>Piek</th><th>Voorbij</th><th>Piek</th></tr>${bronnen.map(k => {
+  $('wanneer').innerHTML = `<table><tr><th>Bron</th><th>Open</th><th>Piek</th><th>Voorbij</th><th>Sterkte</th></tr>${bronnen.map(k => {
     const b = S.bronnen[k], l = b.live;
     return rij(`<b>${esc(b.naam)}</b>${l ? `<br>dit jaar: ${esc(l.oordeel)}` : ''}`, b.opent ? `${dm(b.opent.dag)}<br>(${dm(b.opent.van)}–${dm(b.opent.tot)})` : '–', b.piekband ? `${dm(b.piekband[0])} t/m ${dm(b.piekband[1])}` : '–', b.uit ? `${dm(b.uit.dag)}<br>(${dm(b.uit.van)}–${dm(b.uit.tot)})` : '–', b.piekKeer ? `${String(b.piekKeer).replace('.', ',')}×` : '–')
       + Object.entries(b.jaren).map(([j, t]) => rij(`${j}/${+j + 1}`, dm(t.opent), dm(t.piek), dm(t.uit), t.keer ? `${String(t.keer).replace('.', ',')}×` : '–')).join('');
