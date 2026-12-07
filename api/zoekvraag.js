@@ -190,7 +190,7 @@ export const THEMA = {
     ow: [
       ['Curaçao en Shell', /cura[cç]ao|k[oò]rsou|oleum|shell|asfaltmeer/],
       ['Tata Steel en Solvay', /tata|wijk aan zee|flora|solvay|rosignano/],
-      ['Fukushima en boeken', /fukushima|tomioka|gevaar van angst|dearest/],
+      ['Fukushima en boeken', /fukushima|tomioka|gevaar van angst|dearest tinkebell/],
       ['Pinkeltje en dieren', /\bkat\b|katten|pinkeltje|huisdier|hamster|save the pets/],
       ['A Kross …', /podcast|tania kross|a kross/],
       ['Kunstenaar en werk', /tink[eé]?bell|katinka simonse/],
@@ -561,7 +561,8 @@ export default async function handler(req, res) {
     // De naam Pinkeltje levert ook kinderboeken op. Houd de reeds ingekochte cijfers voor de kunstenaar over.
     const re = new RegExp(T.regex, 'i');
     const markt = uit.markten.NL;
-    const termen = markt.termen.filter(x => re.test(x.k)).map(x => ({ ...x, o: onderwerp(x.k, T.ow) }));
+    const ruis = /\b(?:disney|peter pan|relatie|partner)\b/i;
+    const termen = markt.termen.filter(x => re.test(x.k) && !ruis.test(x.k)).map(x => ({ ...x, o: onderwerp(x.k, T.ow) }));
     uit = { ...uit, markten: { ...uit.markten, NL: { ...markt, termen } } };
   }
   // samenvatting per onderwerp over alle markten: totaal volume en de grootste termen
