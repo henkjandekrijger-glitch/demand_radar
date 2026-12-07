@@ -185,6 +185,20 @@ export const THEMA = {
   // taniakross.media (16 nov 2026, Henkjan: "Ik zie te weinig bezoek maak een plan voor meer SEO en LLM bezoek en wat voor content daarvoor
   // nodig is kijk naar demand radar welke content of faq er bij moet"): Tania zelf, haar werk (opera, radio, tv, masterclass, dagvoorzitter)
   // en de gasten van haar podcast A Kross, in NL en BE (en de VS voor opera en Masked Singer).
+  tinkebell: {
+    naam: 'TINKEBELL. bij A Kross … (Tania Kross)', markten: ['NL'], max: 0.18, bron: 'suggest',
+    ow: [
+      ['Curaçao en Shell', /cura[cç]ao|k[oò]rsou|oleum|shell|asfaltmeer/],
+      ['Tata Steel en Solvay', /tata|wijk aan zee|flora|solvay|rosignano/],
+      ['Fukushima en boeken', /fukushima|tomioka|gevaar van angst|dearest/],
+      ['Pinkeltje en dieren', /kat|pinkeltje|huisdier|hamster|save the pets/],
+      ['A Kross …', /podcast|tania kross|a kross/],
+      ['Kunstenaar en werk', /tink[eé]?bell|katinka simonse/],
+    ],
+    zaden: ['tinkebell', 'katinka simonse', 'tinkebell kat pinkeltje', 'tinkebell curaçao', 'oleum shell isla de curaçao',
+      'tinkebell tata steel', 'tinkebell fukushima', 'tinkebell boek', 'tinkebell tentoonstelling', 'tinkebell tania kross'],
+    regex: '(tink[eé]?bell|katinka simonse|pinkeltje|oleum shell|flora tata metallica|arena candidus solvay|finding luck in tomioka|hypochonderen in fukushima)',
+  },
   taniakross: { naam: 'Tania Kross, haar werk en podcastgasten', markten: ['NL', 'BE', 'US'], max: 0.6,
     ow: [['tania kross', /tan[iy]a? ?(k|c)ro(s|ss)|kross tania/], ['podcast en gasten', /a kross|izaline|calister|francis sling|samira rafaela|valika smeulders|levi silvanie|kurt schoop|dionne pietersz/], ['opera en zang', /mezzosopraan|mezzo-sopraan|mezzo soprano|operazanger|opera zanger|katibu di shon|carmen opera|masterclass zang|masterclass opera|podium klassiek/], ['tv en radio', /masked singer|beste zangers|middagmagazine|curacao\.nu|curacao nu/], ['dagvoorzitter en spreker', /dagvoorzitter|presentator congres|moderator congres/], ['curacao cultuur', /papiaments|curacaose zanger|antilliaanse zanger|curacao cultuur|cultuur curacao|zangeres curacao|zanger curacao/]],
     serp: { NL: ['tania kross', 'tania kross podcast', 'izaline calister', 'operazangeres'] },
