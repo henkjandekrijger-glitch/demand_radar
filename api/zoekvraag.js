@@ -202,8 +202,8 @@ export const THEMA = {
   'francis-sling': {
     naam: 'Francis Sling bij A Kross … (Tania Kross)', markten: ['NL'], max: 0.18, bron: 'suggest',
     ow: [
-      ['Murals en street art op Curaçao', /mural|muurschilder|scharloo|artcave|otrobanda|kaya kaya|djosa|roi rinc[oó]n|romance|kita sunu|pietermaai/],
-      ['Galerie en kunst kopen', /gallery|galerie|expositie|tentoonstelling|openingstijd|kopen|buy|prijs/],
+      ['Galerie, atelier en kunst kopen', /gallery|galerie|artcave|art yard|atelier|workshop|oorbel|vaas|sieraad|expositie|tentoonstelling|openingstijd|kopen|buy|prijs/],
+      ['Murals en street art op Curaçao', /mural|muurschilder|scharloo|otrobanda|kaya kaya|djosa|roi rinc[oó]n|romance|kita sunu|pietermaai/],
       ['Boek, gedichten en muziek', /for example|boek|book|gedicht|muziek|poëzie|poetry/],
       ['Gesprek met Tania Kross', /podcast|tania kross|a kross/],
       ['Francis Sling', /francis|sling/],
@@ -211,7 +211,7 @@ export const THEMA = {
     zaden: ['francis sling', 'wie is francis sling', 'francis sling curaçao', 'francis sling paintings', 'francis sling murals',
       'francis sling art gallery', 'francis sling for example', 'francis sling djosa', 'francis sling schilderijen',
       'three o clock romance curaçao', 'francis sling artcave', 'francis sling podcast'],
-    regex: '(francis\\s+sling|three o[’\\x27 ]?clock romance|3 o[’\\x27 ]?clock romance|kita sunu.*(sling|cura[cç]ao)|djosa.*(sling|kaya kaya))',
+    regex: '(\\bfrancis\\s+sling\\b|three o[’\\x27 ]?clock romance|3 o[’\\x27 ]?clock romance|kita sunu.*(sling|cura[cç]ao)|djosa.*(sling|kaya kaya))',
   },
   tinkebell: {
     naam: 'TINKEBELL. bij A Kross … (Tania Kross)', markten: ['NL'], max: 0.18, bron: 'suggest',
