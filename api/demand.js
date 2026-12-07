@@ -58,6 +58,17 @@ async function withGaps(d, req) {
 export default async function handler(req, res) {
   try {
     if (req.query.raw) return res.status(410).json({ error: 'gone' });
+    if (req.query.view === 'bing-zoekvragen') {
+      res.setHeader('Cache-Control', 'private, no-store');
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+      const { isHnkjnProductie } = await import('../lib/projectvragen-toegang.js');
+      if (!(await isHnkjnProductie(req.headers.authorization))) return res.status(403).json({ ok: false });
+      const { getStore } = await import('../lib/store.js');
+      const store = getStore();
+      if (!store) return res.status(503).json({ ok: false });
+      const { leesBingZoekvragen } = await import('../lib/bing-website.js');
+      return res.status(200).json({ ok: true, ...(await leesBingZoekvragen(store, req.query.site)) });
+    }
     // Alleen de bestaande meting lezen; geen radaropbouw, AI-aanroep of sleutel doorgeven.
     if (req.query.view === 'localgaps') {
       const target = new URL('https://hjdk-api-henq.vercel.app/api/zicht');

@@ -227,6 +227,9 @@ Tools, gratis, weekcijfers: laatste 2 weken tegen de 6 ervoor) en telt hoe vaak 
 `learn/bing-now.json`). Zodra een land ≥ 150 vergelijkingen heeft met ≥ 70% overeenstemming, gebruikt de radar daar Bing voor de rest;
 termen waar Bing te weinig ziet blijven betaald. Stand in de overdracht (onderdeel bingnow).
 
+### bing-zoekvragen — eigen websites (7 dec 2026)
+Bing Webmaster Tools levert per geverifieerde eigendom de zoekvragen met kliks, vertoningen en gemiddelde positie. De bestaande uurronde ververst de eigen sites dagelijks. `/api/demand?view=bing-zoekvragen&site=<eigendom>` geeft de laatste 14 dagen met data aan hnkjn.me-productie na verificatie van de Vercel-projectidentiteit. Bing-verwijzingen in verkeer en algemeen zoekvolume blijven afzonderlijke bronnen. Een ontbrekende eigendom, een leesfout en een geslaagde lege telling hebben ieder een eigen status.
+
 ### gsc — Search Console van alle eigen sites (14 nov 2026)
 `lib/gscfeed.js`. Gratis Google-bron: hjdk-api leest Search Console (Workload Identity, geen sleutel) en geeft via
 `https://keuzehulp.best/api/gsc?op=radar` per site de zoekvragen per land met vertoningen nu (14 dagen) en de 14 dagen ervoor.
