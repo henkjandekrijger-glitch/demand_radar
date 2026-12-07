@@ -191,13 +191,13 @@ export const THEMA = {
       ['Curaçao en Shell', /cura[cç]ao|k[oò]rsou|oleum|shell|asfaltmeer/],
       ['Tata Steel en Solvay', /tata|wijk aan zee|flora|solvay|rosignano/],
       ['Fukushima en boeken', /fukushima|tomioka|gevaar van angst|dearest/],
-      ['Pinkeltje en dieren', /kat|pinkeltje|huisdier|hamster|save the pets/],
+      ['Pinkeltje en dieren', /\bkat\b|katten|pinkeltje|huisdier|hamster|save the pets/],
       ['A Kross …', /podcast|tania kross|a kross/],
       ['Kunstenaar en werk', /tink[eé]?bell|katinka simonse/],
     ],
     zaden: ['tinkebell', 'katinka simonse', 'tinkebell kat pinkeltje', 'tinkebell curaçao', 'oleum shell isla de curaçao',
       'tinkebell tata steel', 'tinkebell fukushima', 'tinkebell boek', 'tinkebell tentoonstelling', 'tinkebell tania kross'],
-    regex: '(tink[eé]?bell|katinka simonse|pinkeltje|oleum shell|flora tata metallica|arena candidus solvay|finding luck in tomioka|hypochonderen in fukushima)',
+    regex: '(tink[eé]?bell|katinka simonse|my dearest cat pinkeltje|oleum shell|flora tata metallica|arena candidus solvay|finding luck in tomioka|hypochonderen in fukushima)',
   },
   taniakross: { naam: 'Tania Kross, haar werk en podcastgasten', markten: ['NL', 'BE', 'US'], max: 0.6,
     ow: [['tania kross', /tan[iy]a? ?(k|c)ro(s|ss)|kross tania/], ['podcast en gasten', /a kross|izaline|calister|francis sling|samira rafaela|valika smeulders|levi silvanie|kurt schoop|dionne pietersz/], ['opera en zang', /mezzosopraan|mezzo-sopraan|mezzo soprano|operazanger|opera zanger|katibu di shon|carmen opera|masterclass zang|masterclass opera|podium klassiek/], ['tv en radio', /masked singer|beste zangers|middagmagazine|curacao\.nu|curacao nu/], ['dagvoorzitter en spreker', /dagvoorzitter|presentator congres|moderator congres/], ['curacao cultuur', /papiaments|curacaose zanger|antilliaanse zanger|curacao cultuur|cultuur curacao|zangeres curacao|zanger curacao/]],
@@ -556,6 +556,13 @@ export default async function handler(req, res) {
     }));
     uit={...uit,markten};
     quality={filter_version:3,source_version:uit.v || 1,rejected,coverage:uit.v===3?'expanded_sample':'legacy_sample_missing_eye_and_dental_topics',missing_topic_volume:null,refresh_not_before:T.vanaf,volume_note:'Keyword estimates can overlap. Do not sum synonyms or markets as unique people.'};
+  }
+  if (id === 'tinkebell' && uit.markten?.NL) {
+    // De naam Pinkeltje levert ook kinderboeken op. Houd de reeds ingekochte cijfers voor de kunstenaar over.
+    const re = new RegExp(T.regex, 'i');
+    const markt = uit.markten.NL;
+    const termen = markt.termen.filter(x => re.test(x.k)).map(x => ({ ...x, o: onderwerp(x.k, T.ow) }));
+    uit = { ...uit, markten: { ...uit.markten, NL: { ...markt, termen } } };
   }
   // samenvatting per onderwerp over alle markten: totaal volume en de grootste termen
   const per = {};
