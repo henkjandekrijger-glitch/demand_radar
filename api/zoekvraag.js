@@ -185,6 +185,34 @@ export const THEMA = {
   // taniakross.media (16 nov 2026, Henkjan: "Ik zie te weinig bezoek maak een plan voor meer SEO en LLM bezoek en wat voor content daarvoor
   // nodig is kijk naar demand radar welke content of faq er bij moet"): Tania zelf, haar werk (opera, radio, tv, masterclass, dagvoorzitter)
   // en de gasten van haar podcast A Kross, in NL en BE (en de VS voor opera en Masked Singer).
+  'valika-smeulders': {
+    naam: 'Valika Smeulders bij A Kross … (Tania Kross)', markten: ['NL'], max: 0.18, bron: 'suggest',
+    ow: [
+      ['Tula en Curaçao', /tula|kenepa|knip|cura[cç]ao|k[oò]rsou|voorhout|koninkrijkskind/],
+      ['Rijksmuseum en slavernij', /rijksmuseum|tentoonstelling|conservator|geschiedenis|slavernij/],
+      ['Onderzoek en boeken', /groningen|proefschrift|hoogleraar|oratie|onderzoek|boek|publicatie|pasado/],
+      ['Gesprek met Tania Kross', /podcast|tania kross|a kross/],
+      ['Valika Smeulders', /valika|smeulders/],
+    ],
+    zaden: ['valika smeulders', 'wie is valika smeulders', 'valika smeulders afkomst', 'valika smeulders rijksmuseum',
+      'valika smeulders slavernij', 'valika smeulders boeken', 'valika smeulders tula', 'valika smeulders hoogleraar',
+      'valika smeulders lezing', 'valika smeulders podcast', 'slavernij in perspectief', 'tula rijksmuseum'],
+    regex: '(valika\\s+smeulders|slavernij in perspectief|tula.*rijksmuseum|rijksmuseum.*tula)',
+  },
+  'francis-sling': {
+    naam: 'Francis Sling bij A Kross … (Tania Kross)', markten: ['NL'], max: 0.18, bron: 'suggest',
+    ow: [
+      ['Murals en street art op Curaçao', /mural|muurschilder|scharloo|artcave|otrobanda|kaya kaya|djosa|roi rinc[oó]n|romance|kita sunu|pietermaai/],
+      ['Galerie en kunst kopen', /gallery|galerie|expositie|tentoonstelling|openingstijd|kopen|buy|prijs/],
+      ['Boek, gedichten en muziek', /for example|boek|book|gedicht|muziek|poëzie|poetry/],
+      ['Gesprek met Tania Kross', /podcast|tania kross|a kross/],
+      ['Francis Sling', /francis|sling/],
+    ],
+    zaden: ['francis sling', 'wie is francis sling', 'francis sling curaçao', 'francis sling paintings', 'francis sling murals',
+      'francis sling art gallery', 'francis sling for example', 'francis sling djosa', 'francis sling schilderijen',
+      'three o clock romance curaçao', 'francis sling artcave', 'francis sling podcast'],
+    regex: '(francis\\s+sling|three o[’\\x27 ]?clock romance|3 o[’\\x27 ]?clock romance|kita sunu.*(sling|cura[cç]ao)|djosa.*(sling|kaya kaya))',
+  },
   tinkebell: {
     naam: 'TINKEBELL. bij A Kross … (Tania Kross)', markten: ['NL'], max: 0.18, bron: 'suggest',
     ow: [
