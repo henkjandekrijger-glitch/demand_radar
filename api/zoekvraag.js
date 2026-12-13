@@ -7,7 +7,7 @@
 import { getStore, getJSON, putJSON } from '../lib/store.js';
 import { topSearches, budget, serp, searchVolume } from '../lib/dfs.js';
 
-const M = { US: [2840, 'en'], NL: [2528, 'nl'], DE: [2276, 'de'], CA: [2124, 'en'], CO: [2170, 'es'], BR: [2076, 'pt'], GB: [2826, 'en'], BE: [2056, 'nl'], AU: [2036, 'en'], FR: [2250, 'fr'], ES: [2724, 'es'], IT: [2380, 'it'], DO: [2214, 'es'], PA: [2591, 'es'], SR: [2740, 'nl'], AT: [2040, 'de'], MX: [2484, 'es'] };
+const M = { US: [2840, 'en'], PH: [2608, 'en'], ZA: [2710, 'en'], NL: [2528, 'nl'], DE: [2276, 'de'], CA: [2124, 'en'], CO: [2170, 'es'], BR: [2076, 'pt'], GB: [2826, 'en'], BE: [2056, 'nl'], AU: [2036, 'en'], FR: [2250, 'fr'], ES: [2724, 'es'], IT: [2380, 'it'], DO: [2214, 'es'], PA: [2591, 'es'], SR: [2740, 'nl'], AT: [2040, 'de'], MX: [2484, 'es'] };
 const WAM_EN = { max: 0.35, bron: 'suggest', partijen: 2,
   ow: [['ruis', /chief complaint|medical|symptom|meaning|definition|synonym|in spanish|lyrics|template|sample letter for employee|employer|tenant|landlord|lease|court case|lawsuit settlement amount/],
     ['telecom and tv', /xfinity|comcast|at&t|att |verizon|spectrum|t-mobile|tmobile|cox|frontier|optimum|dish|directv|sling|\bbt\b|\bee\b|sky|virgin media|talktalk|vodafone|\bo2\b|three|plusnet|rogers|bell|telus|fido|koodo|shaw|freedom mobile|videotron/],
