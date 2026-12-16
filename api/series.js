@@ -5,7 +5,15 @@ import { budget, topSearches, searchVolume, cleanKw, longTrends, googleTrends } 
 import { pool } from '../lib/core.js';
 import { COUNTRIES } from '../lib/niches.js';
 
+// 16 dec 2026 (Henkjan: "Wat is je demandradar belemmering ? Ik door breek deze bij deze ."): /api/series is alleen voor de eigenaar
+// (teamsleutel), dus een eigen vraag: niet onder de dagrem van $5, alleen onder de noodrem ownCap (zie lib/dfs.js, 24 nov 2026).
+// Daarvoor gaf hjdk-api /api/zicht?op=volumes leeg terug zodra losse checks het dagbudget hadden opgemaakt.
 export default async function handler(req, res) {
+  if (!isPro(req)) return res.status(403).json({ error: 'forbidden' });
+  const { alsEigen } = await import('../lib/dfs.js');
+  return alsEigen(() => binnen(req, res));
+}
+async function binnen(req, res) {
   if (!isPro(req)) return res.status(403).json({ error: 'forbidden' });
   // Extra landen alleen voor onderzoek (toets 'loopt een ander land voor?'); de radar zelf bouwt alleen NL/DE/US.
   const EXTRA = { GB: { name: 'United Kingdom', lang: 'en', loc: 2826 }, BE: { name: 'Belgium', lang: 'nl', loc: 2056 }, CA: { name: 'Canada', lang: 'en', loc: 2124 }, CO: { name: 'Colombia', lang: 'es', loc: 2170 }, BR: { name: 'Brazil', lang: 'pt', loc: 2076 }, SE: { name: 'Sweden', lang: 'sv', loc: 2752 }, FR: { name: 'France', lang: 'fr', loc: 2250 } };
