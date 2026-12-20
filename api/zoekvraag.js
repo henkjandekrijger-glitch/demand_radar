@@ -173,6 +173,12 @@ export const THEMA = {
   'kdp-boeken': { naam: 'Boeken als cadeau (eigen KDP-boeken)', markten: ['US', 'CA', 'GB', 'DE'], max: 0.6, ow: OW_KDP,
     serp: { US: ['stocking stuffers for teens', 'fun facts book for adults', 'pit boss cookbook', 'apocrypha book', 'white elephant gifts for men'], DE: ['adventskalender für männer'] },
     regex: '(stocking stuffer|white elephant|secret santa|fun fact|facts book|trivia book|bathroom reader|gifts for teen|gift for teen|teen boy gift|adventskalender für männer|adventskalender männer|adventskalender mann|advent calendar for men|unnützes wissen|wichtelgeschenk|pit boss|pellet grill cookbook|pellet smoker|traeger cookbook|smoker cookbook|griddle cookbook|blackstone cookbook|crock pot cookbook|slow cooker cookbook|apocrypha|book of enoch|bible color|bible coloring|large print word search|word search large print|habit tracker|lasting change|coin collecting book)' },
+  // Boekgolven (20 dec 2026, Henkjan ONO KDP): Lasting Change verdiende in 2025 ongeveer $14.600 omdat een ander merk met dezelfde naam
+  // zwaar adverteerde en mensen het boek daarna op Amazon zochten. Dat zag niemand. Dit thema sorteert boekzoektermen op groei in een jaar
+  // (stijg), zodat een nieuwe golf opvalt voordat Amazon vol staat. Wekelijks, VS en VK, via top_searches (± $0,05 per markt).
+  'boekgolven': { naam: 'Boekgolven: boeken waar ineens veel naar gezocht wordt', markten: ['US', 'GB'], max: 0.3, stijg: { minVolume: 300, maxVolume: 60000, minGrowth: 100, limit: 250 },
+    ow: [['ruis', /\b(pdf|answers?|answer key|library|barnes|amazon|kindle|audiobook|movie|film|season|series order|in order|netflix|cast|face ?book|mac ?book|year ?book|guest ?book|chrome ?book|kelley|blue book|textbook)\b/], ['kleuren en doeboek', /color|colour|activity|puzzle|word search|sticker/], ['geloof', /bible|devotional|theology|prayer|christian|jesus|catholic/], ['kookboek', /cookbook|recipe/], ['werkboek en journal', /workbook|journal|planner|log ?book|guided/], ['voor wie', /for (women|men|kids|teens|seniors|adults|moms|dads|couples|beginners|girls|boys)/]],
+    regex: '(^| )(workbook|workbooks|guided journal|prompt journal|journal for|activity book|coloring book|colouring book|color by number|devotional|cookbook|sticker book|book for (women|men|kids|teens|seniors|adults|moms|dads|couples|beginners|girls|boys))( |$)' },
   'fear-boek': { naam: 'Angst en moed (boek over FEAR)', markten: ['US', 'GB', 'DE'], max: 0.45, ow: OW_FEAR, bron: 'suggest', // 20 nov: eerste thema via gratis suggesties (± $0,08 per markt)
     serp: { US: ['books about fear', 'how to overcome fear', 'feel the fear and do it anyway', 'fear of failure'], DE: ['angst überwinden buch'] },
     regex: '(fear|afraid|scared of|scared to|phobia|courage|fearless|overthink|angst|ängste|furcht|phobie|mutig|mut haben|panikattacke)' },
@@ -580,8 +586,10 @@ export default async function handler(req, res) {
     else for (const cc of T.markten) {
       const [loc, lang] = M[cc];
       const seen = new Set(), items = [];
-      for (const re of [].concat(T.regex).flatMap(r => splitRegex(r))) for (const x of await topSearches({ loc, lang }, b, { by: 'volume', anyGrowth: true, minVolume: 20, limit: 700, regex: re, intent: null }).catch(() => [])) if (!seen.has(x.k)) { seen.add(x.k); items.push(x); }
-      items.sort((a, c) => (c.volume || 0) - (a.volume || 0));
+      for (const re of [].concat(T.regex).flatMap(r => splitRegex(r))) for (const x of await topSearches({ loc, lang }, b, T.stijg ? { by: 'trend', order: 'yearly', minVolume: T.stijg.minVolume, maxVolume: T.stijg.maxVolume, limit: T.stijg.limit, regex: re, intent: null } : { by: 'volume', anyGrowth: true, minVolume: 20, limit: 700, regex: re, intent: null }).catch(() => [])) if (!seen.has(x.k)) { seen.add(x.k); items.push(x); }
+      // een stijgthema houdt alleen echte stijgers en zet de hardste groei bovenaan; andere themas blijven op volume staan
+      if (T.stijg) { const g = x => (x.trend && x.trend.y) || 0; const echt = items.filter(x => g(x) >= T.stijg.minGrowth); items.length = 0; items.push(...echt.sort((a, c) => g(c) - g(a))); }
+      else items.sort((a, c) => (c.volume || 0) - (a.volume || 0));
       markten[cc] = { taal: lang, termen: items.map(x => ({ k: x.k, v: x.volume, y: x.trend && x.trend.y, i: x.intent, c: x.cpc, cp: x.competition, o: onderwerp(x.k, T.ow), m: (x.monthly || []).slice(0, 12).map(z => z.v) })) };
     }
     // wie staat er bovenaan en wie adverteert (± $0,002 per zoekterm): de concurrenten volgens Google zelf
